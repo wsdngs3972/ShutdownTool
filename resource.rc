@@ -1,0 +1,34 @@
+// 作者：@我是电脑糕手
+// 版本信息资源：让 exe 文件属性里也能看到作者信息（作者：@我是电脑糕手）
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x00040004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "CompanyName", "@我是电脑糕手"
+            VALUE "FileDescription", "电脑倒计时关机重启工具 - 作者：@我是电脑糕手"
+            VALUE "FileVersion", "1.1.0.0"
+            VALUE "InternalName", "CountdownShutdown"
+            VALUE "LegalCopyright", "作者：@我是电脑糕手"
+            VALUE "OriginalFilename", "定时关机重启.exe"
+            VALUE "ProductName", "电脑倒计时关机重启工具"
+            VALUE "ProductVersion", "1.1.0.0"
+            VALUE "Comments", "作者：@我是电脑糕手"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
+
+// 作者：@我是电脑糕手

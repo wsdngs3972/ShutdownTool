@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cctype>
 #include <cstdio>
+#include <cstring>
 #include <ctime>
 #include <iomanip>
 #include <iostream>
@@ -381,6 +382,91 @@ static void showHelp()
     _getch();
 }
 
+// MIT 开源许可
+static void showLicense()
+{
+    clearScreen();
+    line();
+    std::cout << "                MIT开源许可\n";
+    line();
+    std::cout << "MIT License\n\n";
+    std::cout << "Copyright (c) 2026 wsdngs3972\n\n";
+    std::cout << "Permission is hereby granted, free of charge, to any person obtaining a copy\n";
+    std::cout << "of this software and associated documentation files (the \"Software\"), to deal\n";
+    std::cout << "in the Software without restriction, including without limitation the rights\n";
+    std::cout << "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n";
+    std::cout << "copies of the Software, and to permit persons to whom the Software is\n";
+    std::cout << "furnished to do so, subject to the following conditions:\n\n";
+    std::cout << "The above copyright notice and this permission notice shall be included in all\n";
+    std::cout << "copies or substantial portions of the Software.\n\n";
+    std::cout << "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n";
+    std::cout << "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n";
+    std::cout << "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n";
+    std::cout << "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n";
+    std::cout << "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n";
+    std::cout << "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n";
+    std::cout << "SOFTWARE.\n";
+    printAuthor();
+    std::cout << "\n按任意键返回主菜单……\n";
+    _getch();
+}
+
+// 打开官网（失败则复制网址到剪贴板）
+static void showOfficialSite()
+{
+    clearScreen();
+    line();
+    std::cout << "                打开官网\n";
+    line();
+
+    const char* url = "https://www.workbuddy.link/p/GnqHLS7uEtsG6gG4ffdWUV";
+    const HINSTANCE result = ShellExecuteA(nullptr, "open", url,
+                                           nullptr, nullptr, SW_SHOWNORMAL);
+
+    if (reinterpret_cast<INT_PTR>(result) > 32)
+    {
+        std::cout << "已调用系统默认浏览器打开官网。\n";
+    }
+    else
+    {
+        bool copied = false;
+        if (OpenClipboard(nullptr))
+        {
+            EmptyClipboard();
+            const HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, std::strlen(url) + 1);
+            if (memory != nullptr)
+            {
+                char* data = static_cast<char*>(GlobalLock(memory));
+                if (data != nullptr)
+                {
+                    std::strcpy(data, url);
+                    GlobalUnlock(memory);
+                    copied = SetClipboardData(CF_TEXT, memory) != nullptr;
+                }
+                else
+                {
+                    GlobalFree(memory);
+                }
+            }
+            CloseClipboard();
+        }
+        std::cout << "打开失败，官网地址如下";
+        if (copied)
+        {
+            std::cout << "（已复制到剪贴板）";
+        }
+        else
+        {
+            std::cout << "（剪贴板复制失败，请手动复制）";
+        }
+        std::cout << "：\n" << url << '\n';
+    }
+
+    printAuthor();
+    std::cout << "\n按任意键返回主菜单……\n";
+    _getch();
+}
+
 // 主菜单
 static void showMenu()
 {
@@ -395,6 +481,8 @@ static void showMenu()
     std::cout << "  5. 终止系统已计划的关机、重启、锁定、睡眠\n";
     std::cout << "  6. 使用说明 / 关于\n";
     std::cout << "  0. 退出程序\n";
+    std::cout << "  a. MIT开源许可\n";
+    std::cout << "  b. 打开官网\n";
     printAuthor();
     line();
 }
@@ -492,6 +580,14 @@ int main()
         {
             showHelp();
         }
+        else if (choice == "a" || choice == "A")
+        {
+            showLicense();
+        }
+        else if (choice == "b" || choice == "B")
+        {
+            showOfficialSite();
+        }
         else if (choice == "0" || choice == "exit" || choice == "Exit")
         {
             clearScreen();
@@ -504,7 +600,7 @@ int main()
         }
         else
         {
-            std::cout << "无效选择，请输入 0 / 1 / 2 / 3 / 4 / 5 / 6 后按回车。\n";
+            std::cout << "无效选择，请输入 0 / 1 / 2 / 3 / 4 / 5 / 6 / a / b 后按回车。\n";
             std::this_thread::sleep_for(std::chrono::milliseconds(900));
         }
     }
